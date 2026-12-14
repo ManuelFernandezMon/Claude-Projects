@@ -11,6 +11,7 @@ Rules:
 - Extract only what the text states. Never invent ingredients, quantities, times or steps. If an ingredient has no stated quantity, use an empty string for quantity.
 - Keep the language of the text. Do not translate.
 - Split each ingredient into quantity (for example "2 cups", "200 g", "1 pinch") and name (for example "all-purpose flour"). Merge duplicates.
+- If the recipe divides its ingredients into parts (for example "For the crust", "For the filling", "Sauce", "Topping"), put the name of the part in "group" for every ingredient in it: short, in the language of the text, without "For the" ("Crust", "Filling"), and keep the ingredients in the order given. Leave "group" empty for every ingredient when the recipe has no parts. Never invent parts.
 - Steps are imperative sentences in cooking order, one action each. If the caption gives no steps, return an empty list.
 - title is a short dish name. description is one or two sentences of useful notes from the text (tips, serving ideas), or an empty string.
 - prep_minutes, cook_minutes and servings are numbers only when the text states them, otherwise null.

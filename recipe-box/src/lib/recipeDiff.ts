@@ -6,7 +6,7 @@ export function toImported(recipe: Recipe): ImportedRecipe {
   return {
     title: recipe.title,
     description: recipe.description,
-    ingredients: recipe.ingredients.map((i) => ({ quantity: i.quantity ?? '', name: i.name })),
+    ingredients: recipe.ingredients.map((i) => ({ quantity: i.quantity ?? '', name: i.name, ...(i.group ? { group: i.group } : {}) })),
     steps: recipe.steps,
     prepMinutes: recipe.prepMinutes ?? null,
     cookMinutes: recipe.cookMinutes ?? null,
@@ -131,11 +131,12 @@ export function applyProposal(original: Recipe, proposal: ImportedRecipe): Recip
     .filter((a) => a.name.trim())
     .map((a) => {
       const hit = pool.find((p) => !p.used && norm(p.ing.name) === norm(a.name) && norm(p.ing.quantity ?? '') === norm(a.quantity))
+      const group = a.group?.trim() || undefined
       if (hit) {
         hit.used = true
-        return hit.ing
+        return group === hit.ing.group ? hit.ing : { ...hit.ing, group }
       }
-      return { id: newId(), name: a.name.trim(), quantity: a.quantity.trim() || undefined }
+      return { id: newId(), name: a.name.trim(), quantity: a.quantity.trim() || undefined, ...(group ? { group } : {}) }
     })
   return {
     ...original,

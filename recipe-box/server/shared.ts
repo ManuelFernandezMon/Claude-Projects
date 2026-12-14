@@ -219,6 +219,7 @@ export async function runRecipeModel(
         .map((i) => ({
           quantity: i.quantity.trim().slice(0, 60),
           name: i.name.trim().slice(0, 200),
+          ...(i.group?.trim() ? { group: i.group.trim().slice(0, 60) } : {}),
           ...(i.metric?.trim() ? { metric: i.metric.trim().slice(0, 60) } : {}),
           ...(i.us?.trim() ? { us: i.us.trim().slice(0, 60) } : {}),
           ...(i.cups?.trim() ? { cups: i.cups.trim().slice(0, 60) } : {}),

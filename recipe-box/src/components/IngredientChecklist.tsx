@@ -1,8 +1,19 @@
-import { useState, type ReactNode } from 'react'
+import { Fragment, useState, type ReactNode } from 'react'
 import { recipeStore } from '../storage/recipeStore'
 import type { Ingredient } from '../types'
 import { errorMessage } from '../lib/format'
 import { showQuantity, type UnitMode } from '../lib/measures'
+
+/** Consecutive ingredients of the same part of the dish ("Crust", "Filling"), in order. A recipe with no parts is one run. */
+function runsOf(ingredients: Ingredient[]): { group?: string; items: Ingredient[] }[] {
+  const runs: { group?: string; items: Ingredient[] }[] = []
+  for (const ing of ingredients) {
+    const last = runs[runs.length - 1]
+    if (last && last.group === ing.group) last.items.push(ing)
+    else runs.push({ group: ing.group, items: [ing] })
+  }
+  return runs
+}
 
 interface Props {
   recipeId: string
@@ -58,8 +69,11 @@ export function IngredientChecklist({ recipeId, ingredients, initialChecked, mod
         <p className="muted">No ingredients listed.</p>
       ) : (
         <>
-          <ul className="checklist">
-            {ingredients.map((ing) => {
+          {runsOf(ingredients).map((run, k) => (
+            <Fragment key={`${k}-${run.group ?? ''}`}>
+              {run.group && <h3 className="check-group">{run.group}</h3>}
+              <ul className="checklist">
+            {run.items.map((ing) => {
               const on = checked.includes(ing.id)
               const shown = showQuantity(ing, mode)
               return (
@@ -85,7 +99,9 @@ export function IngredientChecklist({ recipeId, ingredients, initialChecked, mod
                 </li>
               )
             })}
-          </ul>
+              </ul>
+            </Fragment>
+          ))}
           <button type="button" className="btn btn--ghost" onClick={() => void persist([])} disabled={done === 0}>
             Reset checklist
           </button>

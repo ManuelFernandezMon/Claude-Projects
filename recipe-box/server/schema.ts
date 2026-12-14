@@ -8,6 +8,8 @@ export const RecipeOutputSchema = z.object({
     z.object({
       quantity: z.string(),
       name: z.string(),
+      /** The part of the dish this ingredient is for ("Crust", "Filling"), as the recipe divides them; empty or absent when it does not. */
+      group: z.string().optional(),
       /** Only filled by the conversion task: the same amount in grams / millilitres, and in US cups / spoons / ounces. */
       metric: z.string().optional(),
       us: z.string().optional(),

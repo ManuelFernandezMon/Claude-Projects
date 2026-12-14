@@ -76,6 +76,8 @@ export function RecipeEditPage() {
   const [saveError, setSaveError] = useState<string>()
   const [saving, setSaving] = useState(false)
   const [focusId, setFocusId] = useState<string>()
+  /** Whether the ingredients are being grouped into parts of the dish (Crust, Filling...): shows a section box on every row. */
+  const [sections, setSections] = useState(() => !!prefill?.ingredients.some((i) => i.group))
   const newRecipeId = useRef(newId())
   useDocumentTitle(isNew ? 'New recipe' : original ? `Edit ${original.title}` : 'Edit recipe')
 
@@ -89,6 +91,7 @@ export function RecipeEditPage() {
         const blobs = await Promise.all(r.imageIds.map((iid) => recipeStore.getImageBlob(iid)))
         if (cancelled) return
         setOriginal(r)
+        setSections(r.ingredients.some((i) => !!i.group))
         setDraft({
           title: r.title,
           description: r.description,
@@ -146,7 +149,8 @@ export function RecipeEditPage() {
           // stored conversions describe the old amount: keep them only while the ingredient is untouched
           const before = original?.ingredients.find((o) => o.id === i.id)
           const untouched = before && before.name === name && (before.quantity ?? '') === (quantity ?? '')
-          return { id: i.id, name, quantity, ...(untouched && before.measures ? { measures: before.measures } : {}) }
+          const group = i.group?.trim() || undefined
+          return { id: i.id, name, quantity, ...(group ? { group } : {}), ...(untouched && before.measures ? { measures: before.measures } : {}) }
         })
         .filter((i) => i.name)
       const originalIds = new Set(original?.imageIds ?? [])
@@ -186,7 +190,9 @@ export function RecipeEditPage() {
   }
 
   function addIngredient() {
-    const ing = { id: newId(), name: '' }
+    // a new ingredient joins the part of the dish the last one belongs to
+    const last = d.ingredients[d.ingredients.length - 1]
+    const ing: Ingredient = { id: newId(), name: '', ...(sections && last?.group ? { group: last.group } : {}) }
     setFocusId(ing.id)
     update({ ingredients: [...d.ingredients, ing] })
   }
@@ -342,12 +348,45 @@ export function RecipeEditPage() {
               >
                 ✕
               </button>
+              {sections && (
+                <input
+                  className="input edit-row__group"
+                  aria-label={`Ingredient ${i + 1} section`}
+                  placeholder="Section, e.g. Crust or Filling"
+                  list="ing-groups"
+                  value={ing.group ?? ''}
+                  onChange={(e) => update({ ingredients: d.ingredients.map((x) => (x.id === ing.id ? { ...x, group: e.target.value } : x)) })}
+                />
+              )}
             </li>
           ))}
         </ul>
-        <button type="button" className="btn" onClick={addIngredient}>
-          + Add ingredient
-        </button>
+        <datalist id="ing-groups">
+          {[...new Set(d.ingredients.map((i) => i.group?.trim()).filter((g): g is string => !!g))].map((g) => (
+            <option key={g} value={g} />
+          ))}
+        </datalist>
+        <div className="row">
+          <button type="button" className="btn" onClick={addIngredient}>
+            + Add ingredient
+          </button>
+          {sections ? (
+            <button
+              type="button"
+              className="btn btn--ghost"
+              onClick={() => {
+                setSections(false)
+                update({ ingredients: d.ingredients.map(({ group: _g, ...rest }) => rest) })
+              }}
+            >
+              Remove sections
+            </button>
+          ) : (
+            <button type="button" className="btn btn--ghost" onClick={() => setSections(true)}>
+              Group into sections
+            </button>
+          )}
+        </div>
       </fieldset>
 
       <fieldset className="fieldset">

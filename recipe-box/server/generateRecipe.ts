@@ -12,6 +12,7 @@ Rules:
 - Produce one complete recipe that fits the request, including every constraint the user states (diet, allergies, ingredients on hand, time, equipment, servings, language).
 - Respond in the language of the request.
 - Every ingredient gets a realistic quantity with units, and a name. Use quantity "" only for true to-taste items such as salt for finishing.
+- When the dish has distinct parts (a crust and a filling, a cake and a frosting, a sauce, a topping), put the part's name in "group" for each ingredient (short, in the language of the request, for example "Crust"), listing each part's ingredients together in order. Leave "group" empty when the dish has no distinct parts.
 - Steps are imperative sentences in cooking order, one main action each, with cues (time, temperature, doneness) where they matter.
 - Give prep_minutes, cook_minutes and servings as realistic numbers.
 - Food safety matters: include safe internal temperatures for poultry, pork, ground meat and similar, and sensible handling notes in the description when relevant. If the user states an allergy, never include that allergen and say so in the description.
@@ -29,6 +30,7 @@ const EDIT_RULES = `
 You are editing a recipe the user already has saved:
 - Apply only the change requested in <request>. Keep the title, description, ingredient names, quantities, step wording and step order of everything that is not affected, word for word.
 - When the change affects other parts, update them consistently: changing servings scales every quantity (and cooking times only if that is realistic); swapping an ingredient changes every step that mentions it.
+- Keep each ingredient's "group" (its part of the dish) unless the change affects it; a new ingredient joins the part it belongs to.
 - Keep the recipe's language and its units. Do not switch between metric and US units unless asked.
 - Do not add commentary to steps. If the request cannot be done safely, make the closest safe change and say why in the description.
 - Never remove an allergen warning or a food-safety temperature that is already there.
@@ -37,7 +39,7 @@ You are editing a recipe the user already has saved:
 const PreviousSchema = z.object({
   title: z.string().max(200),
   description: z.string().max(2000),
-  ingredients: z.array(z.object({ quantity: z.string().max(60), name: z.string().max(200) })).max(100),
+  ingredients: z.array(z.object({ quantity: z.string().max(60), name: z.string().max(200), group: z.string().max(60).optional() })).max(100),
   steps: z.array(z.string().max(1000)).max(100),
   prepMinutes: z.number().nullable(),
   cookMinutes: z.number().nullable(),

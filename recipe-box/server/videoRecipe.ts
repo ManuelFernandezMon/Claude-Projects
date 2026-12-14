@@ -32,6 +32,7 @@ Rules:
 - A video may arrive as its sound (an audio file) plus still pictures taken from it at regular moments, each introduced by a line like "Frame at 0:12". Treat them together as that one video: the audio is everything said and heard, the frames show what was on screen (including text overlays and the cooking itself).
 - Keep the language of the material (its speech or text). Do not translate.
 - Split each ingredient into quantity (for example "2 cups", "200 g", "1 pinch") and name. Merge duplicates, and list every ingredient that is used.
+- If the recipe divides its ingredients into parts (for example "For the crust", "For the filling", "Sauce", "Topping"), put the name of the part in "group" for every ingredient in it: short, in the language of the material, without "For the" ("Crust", "Filling"), and keep the ingredients in the order given. Leave "group" empty for every ingredient when the recipe has no parts. Never invent parts.
 - Steps are imperative sentences in cooking order, one action each.
 - title is a short dish name. description is one or two sentences of useful notes (tips, serving ideas), or an empty string.
 - prep_minutes, cook_minutes and servings are numbers only when the material states them, otherwise null.

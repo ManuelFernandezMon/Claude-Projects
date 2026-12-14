@@ -148,6 +148,7 @@ function parseBackup(text: string): StorageSnapshot {
                 id: g.id,
                 name: g.name,
                 quantity: typeof g.quantity === 'string' ? g.quantity : undefined,
+                group: shortText(g.group),
                 measures: cleanMeasures(g.measures),
               },
             ]

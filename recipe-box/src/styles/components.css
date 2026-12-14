@@ -852,6 +852,10 @@ button.chip:active {
 .edit-row--ing {
   grid-template-columns: minmax(70px, 96px) 1fr var(--tap);
 }
+.edit-row__group {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+}
 .edit-row--step {
   grid-template-columns: 28px 1fr;
 }
@@ -1527,4 +1531,22 @@ label.btn:focus-within {
 }
 .scale__reset {
   margin-left: auto;
+}
+
+/* ---------- ingredient sections (Crust, Filling...) ---------- */
+.check-group {
+  margin: 18px 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+.check-group:first-of-type {
+  margin-top: 8px;
+}
+.preview-group {
+  list-style: none;
+  margin-top: 10px;
+  font-weight: 600;
+  color: var(--accent-text);
 }

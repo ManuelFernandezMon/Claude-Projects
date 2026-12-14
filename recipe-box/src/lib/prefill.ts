@@ -14,7 +14,7 @@ export function toPrefill(
     cook: r.cookMinutes?.toString() ?? '',
     servings: r.servings?.toString() ?? '',
     categoryIds: r.categoryNames.flatMap((n) => byName.get(n.toLowerCase()) ?? []),
-    ingredients: r.ingredients.map((i) => ({ id: newId(), name: i.name, quantity: i.quantity || undefined })),
+    ingredients: r.ingredients.map((i) => ({ id: newId(), name: i.name, quantity: i.quantity || undefined, ...(i.group?.trim() ? { group: i.group.trim() } : {}) })),
     steps: r.steps,
     sourceUrl: opts.sourceUrl ?? '',
     aiGenerated: opts.aiGenerated,

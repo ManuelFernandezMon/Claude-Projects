@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { Fragment, useState, type FormEvent } from 'react'
 import { CaretLeft } from '@phosphor-icons/react'
 import { Link, useNavigate } from '../lib/nav'
 import type { ImportedRecipe } from '../types'
@@ -128,10 +128,13 @@ export function GeneratePage() {
           <h3 className="h2">Ingredients</h3>
           <ul className="preview-list">
             {recipe.ingredients.map((i, idx) => (
-              <li key={idx}>
-                {i.quantity && <span className="preview-qty">{i.quantity} </span>}
-                {i.name}
-              </li>
+              <Fragment key={idx}>
+                {i.group && i.group !== recipe.ingredients[idx - 1]?.group && <li className="preview-group">{i.group}</li>}
+                <li>
+                  {i.quantity && <span className="preview-qty">{i.quantity} </span>}
+                  {i.name}
+                </li>
+              </Fragment>
             ))}
           </ul>
           <h3 className="h2">Instructions</h3>

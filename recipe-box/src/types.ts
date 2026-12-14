@@ -14,6 +14,8 @@ export interface Ingredient {
   id: string
   name: string
   quantity?: string
+  /** The part of the dish this belongs to ("Crust", "Filling"). Ingredients are listed in order; a new name starts a new section. */
+  group?: string
   measures?: Measures
 }
 
@@ -77,7 +79,7 @@ export type ImportMode = 'merge' | 'replace'
 export interface ImportedRecipe {
   title: string
   description: string
-  ingredients: { quantity: string; name: string; metric?: string; us?: string; cups?: string; approximate?: boolean }[]
+  ingredients: { quantity: string; name: string; group?: string; metric?: string; us?: string; cups?: string; approximate?: boolean }[]
   steps: string[]
   prepMinutes: number | null
   cookMinutes: number | null

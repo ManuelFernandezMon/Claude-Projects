@@ -76,6 +76,12 @@ const settle = () => new Promise((r) => setTimeout(r, 30))
   check('an older edit never overwrites a newer one in the cloud', remote.recipes.get('r1').data.title === 'Edited on B')
   check('and the older phone then takes the newer one', (await C.store.getRecipe('r1')).title === 'Edited on B')
 }
+{ // sections travel with the recipe
+  const remote = new MemRemote(); const A = device(remote), B = device(remote)
+  await A.store.saveRecipe(recipe('r1', 'Pie', 100, { ingredients: [{ id: 'a', name: 'flour', quantity: '1 cup', group: 'Crust' }, { id: 'b', name: 'apples', quantity: '4', group: 'Filling' }] }))
+  await A.store.sync(); await B.store.sync()
+  check('ingredient sections (Crust, Filling) reach the other phone', (await B.store.getRecipe('r1')).ingredients.map((i) => i.group).join() === 'Crust,Filling')
+}
 { // 3. deletes
   const remote = new MemRemote(); const A = device(remote), B = device(remote)
   await A.store.saveRecipe(recipe('r1', 'Gone soon', 100), { add: [{ id: 'i1', recipeId: 'r1', createdAt: 1, blob: blob('x') }], removeIds: [] })
