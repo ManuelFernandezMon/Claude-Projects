@@ -62,7 +62,7 @@ export function ServingsScale({ base, factor, onChange }: Props) {
       </div>
       {changed && (
         <p className="muted small" role="note">
-          Amounts are scaled for this view only. The saved recipe is not changed, and the steps still use the original amounts.
+          Scaled for this view only. The steps keep the original amounts.
         </p>
       )}
     </div>

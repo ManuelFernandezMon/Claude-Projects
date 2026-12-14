@@ -34,9 +34,6 @@ export function PasscodeField({ value, onChange, editing, onEdit }: Props) {
         value={value}
         onChange={(e) => onChange(e.target.value)}
       />
-      <span className="muted small">
-        Set as <code>RECIPE_IMPORT_PASSCODE</code> on the server. It is stored only on this device.
-      </span>
     </div>
   )
 }

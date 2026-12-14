@@ -1550,3 +1550,49 @@ label.btn:focus-within {
   font-weight: 600;
   color: var(--accent-text);
 }
+
+/* ---------- recipe windows: Ingredients | Instructions ---------- */
+.tabs-anchor {
+  position: sticky;
+  top: 64px;
+  z-index: 10;
+  padding: 4px 0;
+}
+.tabs {
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-pill);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.tabs__tab {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tabs__tab--on {
+  color: var(--text);
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent-text) 55%, transparent);
+}
+.tabs__tab:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.section-head--end {
+  justify-content: flex-end;
+}
+[role='tabpanel'][hidden] {
+  display: none;
+}

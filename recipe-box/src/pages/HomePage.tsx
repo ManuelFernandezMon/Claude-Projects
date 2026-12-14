@@ -155,9 +155,7 @@ export function HomePage() {
               Add your first recipe
             </Link>
           }
-        >
-          Everything you add is stored only in this browser.
-        </EmptyState>
+        />
       ) : visible.length === 0 ? (
         <EmptyState
           title="No matches"
@@ -173,9 +171,7 @@ export function HomePage() {
               Clear search and filters
             </button>
           }
-        >
-          Nothing matches your search or selected categories.
-        </EmptyState>
+        />
       ) : (
         <ul className="grid">
           {visible.map((r) => (

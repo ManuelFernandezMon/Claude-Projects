@@ -149,10 +149,6 @@ export function AiEditPage() {
         {original.title}
       </Link>
       <h1 className="h1">Edit with AI</h1>
-      <p className="muted">
-        Say what to change. You will see exactly what the AI would change before anything is saved. Your photos, categories
-        and source link are never sent to the AI or changed by it.
-      </p>
 
       <form className="stack" onSubmit={(e) => void propose(e)} noValidate>
         <div className="field">
@@ -182,11 +178,6 @@ export function AiEditPage() {
             <Sparkle aria-hidden="true" />
             {busy ? 'Working…' : proposal ? 'Update proposal' : 'Propose changes'}
           </button>
-          {busy && (
-            <span className="muted" role="status">
-              Usually a few seconds. If Gemini is busy it keeps trying other models, up to two minutes.
-            </span>
-          )}
         </div>
       </form>
 
@@ -207,7 +198,7 @@ export function AiEditPage() {
             <p>The AI did not change anything. Try describing the change differently.</p>
           ) : (
             <p className="muted small">
-              {diff.changes} change{diff.changes > 1 ? 's' : ''}. Lines marked New, Changed or Removed are the only differences.
+              {diff.changes} change{diff.changes > 1 ? 's' : ''}
             </p>
           )}
 
@@ -253,8 +244,7 @@ export function AiEditPage() {
           </div>
 
           <p className="notice notice--warn small" role="note">
-            Changed by an AI and <strong>not tested</strong>. Check quantities, times and food-safety temperatures before
-            cooking, especially with allergies.
+            Changed by an AI and <strong>not tested</strong>. Check quantities, times and allergies.
           </p>
 
           <div className="row">

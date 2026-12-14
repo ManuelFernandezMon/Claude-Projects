@@ -1,6 +1,6 @@
 import { AccountCard } from '../components/AccountCard'
 import { useAuth } from '../hooks/useAuth'
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { backupFilename, buildBackup, importBackup } from '../storage/backup'
 import type { ImportMode } from '../types'
 import { useData } from '../hooks/useData'
@@ -23,16 +23,11 @@ export function BackupPage() {
   const [busy, setBusy] = useState(false)
   const [mode, setMode] = useState<ImportMode>('merge')
   const [pending, setPending] = useState<File | null>(null)
-  const [persisted, setPersisted] = useState<boolean | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
   const native = isNativeApp()
   const update = useUpdateCheck()
   const onIphone = !native && isIos()
   const installed = native || isStandalone()
-
-  useEffect(() => {
-    navigator.storage?.persisted?.().then(setPersisted, () => setPersisted(null))
-  }, [])
 
   async function doExport() {
     setBusy(true)
@@ -82,23 +77,9 @@ export function BackupPage() {
 
       <AccountCard />
 
-      {auth.status === 'signedIn' ? (
-        <p className="notice" role="note">
-          Your recipes are saved in your account. A backup file is an extra copy you keep yourself, for example before a big change.
-        </p>
-      ) : (
-      <p className="notice notice--warn" role="note">
-          {native ? (
-            <>
-              <strong>Your data is stored only in this app on this phone.</strong> {auth.status === 'signedOut' ? 'While you are signed out there is no cloud copy.' : 'There is no account and no cloud copy.'}{' '}
-              Uninstalling the app, clearing its storage or switching phones loses your recipes. Export a backup regularly.
-            </>
-          ) : (
-            <>
-              <strong>Your data is stored only in this browser.</strong> {auth.status === 'signedOut' ? 'While you are signed out there is no cloud copy.' : 'There is no account and no cloud copy.'} Clearing
-              site data, uninstalling the browser or switching devices loses your recipes. Export a backup regularly.
-            </>
-          )}
+      {auth.status !== 'signedIn' && (
+        <p className="notice notice--warn" role="note">
+          Your recipes are stored only {native ? 'in this app' : 'in this browser'}. Export a backup now and then.
         </p>
       )}
 
@@ -106,10 +87,6 @@ export function BackupPage() {
         <h2 id="export-h" className="h2">
           Export
         </h2>
-        <p className="muted">
-          {native ? 'Opens the share sheet' : 'Downloads'} with one JSON file holding all recipes, categories and photos
-          (embedded as base64).{native && ' Choose Drive, Files or email to keep a copy off the phone.'}
-        </p>
         <div>
           <button type="button" className="btn btn--primary" onClick={() => void doExport()} disabled={busy}>
             Export all data
@@ -122,18 +99,17 @@ export function BackupPage() {
           Import
         </h2>
         <fieldset className="fieldset fieldset--bare">
-          <legend>If recipes already exist</legend>
+          <legend>When recipes already exist</legend>
           <label className="radio">
             <input type="radio" name="mode" checked={mode === 'merge'} onChange={() => setMode('merge')} />
             <span>
-              <strong>Merge</strong>: add imported items; same-ID recipes and categories are overwritten, everything else
-              is kept.
+              <strong>Merge</strong> with what is here
             </span>
           </label>
           <label className="radio">
             <input type="radio" name="mode" checked={mode === 'replace'} onChange={() => setMode('replace')} />
             <span>
-              <strong>Replace</strong>: erase everything here first, then load the backup.
+              <strong>Replace</strong> everything here
             </span>
           </label>
         </fieldset>
@@ -157,9 +133,6 @@ export function BackupPage() {
           <h2 id="ios-h" className="h2">
             Install on iPhone
           </h2>
-          <p className="muted">
-            There is no iPhone app to download, but this page can live on your Home Screen with its own icon and open full screen.
-          </p>
           <ol className="steps">
             <li>
               <span>
@@ -167,21 +140,14 @@ export function BackupPage() {
               </span>
             </li>
             <li>
-              <span>Tap the Share button (the square with an arrow pointing up).</span>
+              <span>Tap Share (the square with an arrow).</span>
             </li>
             <li>
               <span>
                 Choose <strong>Add to Home Screen</strong>, then <strong>Add</strong>.
               </span>
             </li>
-            <li>
-              <span>Open recipe-box from the new icon. Recipes you save stay on this iPhone.</span>
-            </li>
           </ol>
-          <p className="notice notice--warn">
-            Apple can erase a website's saved data after a while, and a Home Screen app needs internet to open. Use{' '}
-            <strong>Export all data</strong> now and then and keep the file (for example in Files or iCloud Drive).
-          </p>
         </section>
       )}
 
@@ -190,23 +156,11 @@ export function BackupPage() {
           <h2 id="app-h" className="h2">
             Android app
           </h2>
-          <p className="muted">
-            An installable app with its own icon that opens full screen. It keeps its own copy of your recipes on the phone,
-            separate from this browser.
-          </p>
-          <ol className="steps">
-            <li>On your Android phone, open this page in Chrome and tap the download button below.</li>
-            <li>
-              Open the downloaded file. Android will ask to allow Chrome to install apps: allow it for this one install.
-              Play Protect may call the app “unrecognized” because it does not come from the Play Store.
-            </li>
-            <li>To move your recipes: Export here, then Import in the app (Backup page).</li>
-          </ol>
           <div>
             <a className="btn" href="/downloads/recipe-box.apk" download>
               Download Android app (.apk)
             </a>
-            <p className="muted small">Latest version: {APP_VERSION}. The installed app shows its own version on its Backup page.</p>
+            <p className="muted small">Latest version: {APP_VERSION}</p>
           </div>
         </section>
       )}
@@ -216,12 +170,6 @@ export function BackupPage() {
           {status.text}
         </p>
       )}
-
-      <p className="muted small">
-        Persistent storage:{' '}
-        {persisted === null ? 'unknown in this browser' : persisted ? 'granted (less likely to be evicted)' : 'not granted (the browser may evict data under storage pressure)'}
-        .
-      </p>
 
       <div className="stack stack--tight">
         <p className="muted small" data-testid="app-version">

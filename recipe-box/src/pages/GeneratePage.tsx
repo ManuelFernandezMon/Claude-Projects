@@ -104,11 +104,6 @@ export function GeneratePage() {
           <button type="submit" className="btn btn--primary" disabled={busy || prompt.trim().length < 3 || !pc.passcode}>
             {busy && !recipe ? 'Writing your recipe…' : recipe ? 'Start over with this request' : 'Create recipe'}
           </button>
-          {busy && (
-            <span className="muted" role="status">
-              Usually a few seconds. If Gemini is busy it keeps trying other models, up to two minutes.
-            </span>
-          )}
         </div>
       </form>
 
@@ -144,8 +139,7 @@ export function GeneratePage() {
             ))}
           </ol>
           <p className="notice notice--warn small" role="note">
-            Written by an AI and <strong>not tested</strong>. Check quantities, times and food-safety temperatures
-            before cooking, especially with allergies.
+            Written by an AI and <strong>not tested</strong>. Check quantities, times and allergies.
           </p>
 
           <form className="stack stack--tight" onSubmit={onRefine} noValidate>

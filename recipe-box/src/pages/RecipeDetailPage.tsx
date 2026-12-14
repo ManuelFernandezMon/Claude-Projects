@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, CaretLeft, DotsThree, Sparkle } from '@phosphor-icons/react'
 import { useParams } from 'react-router-dom'
 import { Link, useNavigate } from '../lib/nav'
@@ -17,6 +17,7 @@ import { UnitToggle } from '../components/UnitToggle'
 import { useUnitMode } from '../hooks/useUnitMode'
 import { canConvert, needsAi, scaleIngredient } from '../lib/measures'
 import { ServingsScale } from '../components/ServingsScale'
+import { RecipeTabs, type RecipeTab } from '../components/RecipeTabs'
 import { Spinner } from '../components/Spinner'
 import { errorMessage, formatMinutes } from '../lib/format'
 import { safeHttpUrl } from '../lib/url'
@@ -30,13 +31,27 @@ export function RecipeDetailPage() {
   const [confirmDelete, setConfirmDelete] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [unitMode, setUnitMode] = useUnitMode()
+  const [tab, setTab] = useState<RecipeTab>('ingredients') // each visit opens on the ingredients
+  const tabsRef = useRef<HTMLDivElement>(null)
   const [factor, setFactor] = useState(1) // this visit only: never saved, and every recipe starts from what it says
   useDocumentTitle(recipe?.title)
+
+  // the tab bar stays in view under the top bar while a long list scrolls
+  useEffect(() => {
+    const place = () => {
+      const bar = document.querySelector('.topbar')?.getBoundingClientRect()
+      if (bar && tabsRef.current) tabsRef.current.style.top = `${Math.round(bar.height)}px`
+    }
+    place()
+    window.addEventListener('resize', place)
+    return () => window.removeEventListener('resize', place)
+  }, [recipe])
 
   useEffect(() => {
     let cancelled = false
     setRecipe(undefined)
     setFactor(1)
+    setTab('ingredients')
     recipeStore
       .getRecipe(id ?? '')
       .then((r) => {
@@ -118,15 +133,13 @@ export function RecipeDetailPage() {
 
       {recipe.aiGenerated && (
         <p className="notice notice--warn small" role="note">
-          Written by the AI assistant and <strong>not tested</strong>. Double-check quantities, times and food-safety
-          temperatures.
+          Written by the AI and <strong>not tested</strong>. Check quantities, times and allergies.
         </p>
       )}
 
       {recipe.aiEdited && !recipe.aiGenerated && (
         <p className="notice notice--warn small" role="note">
-          Changed by the AI assistant and <strong>not tested</strong>. Double-check quantities, times and food-safety
-          temperatures.
+          Changed by the AI and <strong>not tested</strong>. Check quantities, times and allergies.
         </p>
       )}
 
@@ -142,6 +155,22 @@ export function RecipeDetailPage() {
 
       {recipe.description && <p className="prose">{recipe.description}</p>}
 
+      <div ref={tabsRef} className="tabs-anchor">
+        <RecipeTabs
+          value={tab}
+          onChange={(next) => {
+            setTab(next)
+            // after scrolling down a long list, the other window starts right under the tab bar
+            requestAnimationFrame(() => {
+              const bar = tabsRef.current?.getBoundingClientRect()
+              const panel = document.getElementById(`panel-${next}`)?.getBoundingClientRect()
+              if (bar && panel && panel.top < bar.bottom) window.scrollBy({ top: panel.top - bar.bottom - 4 })
+            })
+          }}
+        />
+      </div>
+
+      <div id="panel-ingredients" role="tabpanel" aria-labelledby="tab-ingredients" hidden={tab !== 'ingredients'}>
       <IngredientChecklist
         recipeId={recipe.id}
         ingredients={factor === 1 ? recipe.ingredients : recipe.ingredients.map((i) => scaleIngredient(i, factor))}
@@ -151,11 +180,9 @@ export function RecipeDetailPage() {
         controls={canConvert(recipe.ingredients) ? <UnitToggle value={unitMode} onChange={setUnitMode} /> : undefined}
         footer={needsAi(recipe.ingredients, unitMode) ? <MeasureFill recipe={recipe} onSaved={setRecipe} /> : undefined}
       />
+      </div>
 
-      <section aria-labelledby="steps-h">
-        <h2 id="steps-h" className="h2">
-          Instructions
-        </h2>
+      <section id="panel-steps" role="tabpanel" aria-labelledby="tab-steps" hidden={tab !== 'steps'}>
         {recipe.steps.length === 0 ? (
           <p className="muted">No steps listed.</p>
         ) : (

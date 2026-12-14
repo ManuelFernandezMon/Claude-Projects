@@ -52,8 +52,8 @@ export function IngredientChecklist({ recipeId, ingredients, initialChecked, mod
 
   return (
     <section aria-labelledby="ingredients-h">
-      <div className="section-head">
-        <h2 id="ingredients-h" className="h2">
+      <div className="section-head section-head--end">
+        <h2 id="ingredients-h" className="sr-only">
           Ingredients
         </h2>
         {ingredients.length > 0 && (

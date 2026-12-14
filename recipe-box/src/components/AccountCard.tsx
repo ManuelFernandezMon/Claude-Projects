@@ -25,7 +25,7 @@ export function AccountCard() {
         <h2 id="acct-h" className="h2">
           Account
         </h2>
-        <p className="muted small">Cloud accounts are not set up on this server yet, so recipes stay on this phone. Use the backup below to keep them safe.</p>
+        <p className="muted small">Cloud accounts are not set up. Recipes stay on this phone.</p>
       </section>
     )
   }
@@ -36,9 +36,7 @@ export function AccountCard() {
         <h2 id="acct-h" className="h2">
           Account
         </h2>
-        <p className="small">
-          Sign in to keep your recipes in your own account. They follow you to any phone you sign in on, and nobody else sees them.
-        </p>
+        <p className="small">Keep your recipes in your own account, on every phone.</p>
         <div className="row">
           <button type="button" className="btn btn--primary" onClick={() => void a.signIn()} disabled={a.busy}>
             <GoogleLogo aria-hidden="true" weight="bold" />
@@ -105,8 +103,8 @@ export function AccountCard() {
         }}
         onCancel={() => setConfirmOut(false)}
       >
-        {pending > 0 ? `${waiting} ${pending === 1 ? 'has' : 'have'} not been uploaded yet and will be lost. ` : ''}
-        Your recipes stay in your account. This phone will go back to its own, signed-out copy.
+        {pending > 0 ? `${waiting} not uploaded yet will be lost. ` : ''}
+        Your recipes stay in your account.
       </ConfirmDialog>
     </section>
   )

@@ -11,8 +11,7 @@ export function UpdateNotice() {
   return (
     <section className="notice notice--warn stack stack--tight" aria-label="Update available">
       <p>
-        <strong>Version {update.latest} is available.</strong> You have {INSTALLED_VERSION}. Download it and open the file to
-        install it over this app; your recipes stay.
+        <strong>Version {update.latest} is available.</strong> You have {INSTALLED_VERSION}.
       </p>
       <div className="row">
         <a className="btn btn--primary" href={apkUrl()} target="_blank" rel="noopener noreferrer">

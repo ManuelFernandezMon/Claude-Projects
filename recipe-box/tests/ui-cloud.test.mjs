@@ -52,7 +52,7 @@ await A.page.getByRole('button', { name: 'Sign in with Google' }).first().click(
 await A.page.waitForURL((u) => !u.searchParams.has('code') && u.origin === APP, { timeout: 15000 }).catch(() => {})
 await A.page.getByText('Add to my account').waitFor({ timeout: 15000 })
 check('Google sign-in round trip works and the account is active', true)
-check('it offers to add this phone\'s own recipes (samples are not counted)', await A.page.getByText(/This phone has\s*2\s*recipes/).isVisible())
+check('it offers to add this phone\'s own recipes (samples are not counted)', await A.page.getByText(/Add this phone.s\s*2\s*recipes/).isVisible())
 await A.page.getByRole('button', { name: 'Add to my account' }).click()
 await A.page.getByText(/2 recipes added to your account/).waitFor()
 await goBackup(A.page); await syncLine(A.page).getByText(/All saved/).waitFor({ timeout: 15000 })

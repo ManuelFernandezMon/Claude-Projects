@@ -19,8 +19,7 @@ export function CloudPrompts() {
     return (
       <div className="notice stack stack--tight" role="region" aria-label="Add this phone's recipes to your account">
         <p>
-          This phone has <strong>{a.offerCount}</strong> {a.offerCount === 1 ? 'recipe' : 'recipes'} saved only here. Add {a.offerCount === 1 ? 'it' : 'them'} to your account so
-          {a.offerCount === 1 ? ' it is' : ' they are'} on all your phones?
+          Add this phone&rsquo;s <strong>{a.offerCount}</strong> {a.offerCount === 1 ? 'recipe' : 'recipes'} to your account?
         </p>
         <div className="row">
           <button type="button" className="btn btn--primary" onClick={() => void a.addPhoneRecipes()} disabled={a.busy}>
@@ -42,9 +41,7 @@ export function CloudPrompts() {
   if (a.status === 'signedOut' && !tipGone) {
     return (
       <div className="notice stack stack--tight" role="region" aria-label="Sign in">
-        <p>
-          <strong>New:</strong> sign in with Google and your recipes are saved in your own account, on every phone you use.
-        </p>
+        <p>Sign in with Google to keep your recipes in your account.</p>
         <div className="row">
           <button type="button" className="btn btn--primary" onClick={() => void a.signIn()} disabled={a.busy}>
             Sign in with Google

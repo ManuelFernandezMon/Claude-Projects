@@ -413,19 +413,15 @@ export function ImportPage() {
         Recipes
       </Link>
       <h1 className="h1">Import a recipe</h1>
-      <p className="muted">
-        The AI turns a video, screenshots or a caption (or any mix of them) into a recipe with an ingredient checklist, and you
-        review it before saving.
-      </p>
 
       <div className="field">
-        <label htmlFor="imp-url">Link (a recipe web page, TikTok or Instagram; saved as the source)</label>
+        <label htmlFor="imp-url">Link (optional)</label>
         <input
           id="imp-url"
           className="input"
           type="url"
           inputMode="url"
-          placeholder="https://… (recipe page or TikTok link)"
+          placeholder="https://…"
           value={url}
           onChange={(e) => void onUrlChange(e.target.value)}
           aria-invalid={url.trim() !== '' && !cleanUrl ? true : undefined}
@@ -458,11 +454,8 @@ export function ImportPage() {
         <h2 id="src-h" className="h2">
           What do you have?
         </h2>
-        <p className="muted">
-          Add a video, screenshots (for example of the caption or an ingredient list), pasted text, or all of them. The AI reads
-          everything together as one recipe. TikTok and Instagram do not let apps download videos from a link, so save the video
-          first: on TikTok use Share → Save video; on Instagram or anywhere else, screen-record it with sound. Up to{' '}
-          {MAX_VIDEOS} videos ({MAX_VIDEO_MB} MB and {MAX_VIDEO_MINUTES} minutes each) and {MAX_SCREENSHOTS} screenshots.
+        <p className="muted small">
+          Up to {MAX_VIDEOS} videos ({MAX_VIDEO_MB} MB, {MAX_VIDEO_MINUTES} min each) and {MAX_SCREENSHOTS} screenshots.
         </p>
         {/* Real <label>s around the inputs work in every mobile browser; no script-triggered click needed.
             The first video input also accepts application/octet-stream: Chrome on Android only opens the system photo picker
@@ -500,10 +493,6 @@ export function ImportPage() {
           />
           <span>
             <strong>Fast mode</strong>
-            <span className="muted small">
-              Sends each video&rsquo;s sound and pictures from it instead of the whole video: a much smaller upload and a faster
-              reading. If your phone cannot do it, the whole video is sent.
-            </span>
           </span>
         </label>
 
@@ -539,14 +528,14 @@ export function ImportPage() {
         )}
 
         <div className="field">
-          <label htmlFor="imp-text">Caption or text (optional when you added files)</label>
+          <label htmlFor="imp-text">Caption or text</label>
           <textarea
             id="imp-text"
             className="input"
             rows={6}
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Paste the caption with the ingredients and steps…"
+            placeholder="Paste the caption…"
             aria-describedby="imp-count"
           />
           <span id="imp-count" className={`small ${tooLong ? 'error' : 'muted'}`}>
@@ -571,7 +560,7 @@ export function ImportPage() {
         )}
         {phase.kind === 'reading' && (
           <p className="muted" role="status">
-            {videos.length ? 'Watching and reading everything… this can take up to a minute.' : 'Reading…'}
+            {videos.length ? 'Watching and reading…' : 'Reading…'}
           </p>
         )}
 
@@ -579,30 +568,17 @@ export function ImportPage() {
           <button type="submit" className="btn btn--primary" disabled={!canRead} data-testid="extract">
             {busy ? 'Reading the caption…' : phase.kind !== 'idle' ? 'Working…' : 'Extract recipe'}
           </button>
-          {!passcode && <span className="muted small">Enter the passcode above first.</span>}
-          {passcode && !hasFiles && text.trim().length < 20 && (
-            <span className="muted small">Add a video, a screenshot, or at least a short caption.</span>
-          )}
-          {busy && (
-            <span className="muted" role="status">
-              This can take up to 30 seconds.
-            </span>
-          )}
+          {passcode && !hasFiles && text.trim().length < 20 && <span className="muted small">Add a video, screenshot or caption.</span>}
         </div>
 
-        <p className="muted small">
-          Videos and screenshots need a Gemini key on the server. They are sent to Google and the videos are deleted right after they
-          are read. If the analysis fails (for example because Gemini is busy) the videos stay on Google so you can retry, until you
-          discard them or Google removes them after 48 hours. On Gemini’s free tier Google may use submitted content to improve its
-          products. Don’t add anything you don’t want to share.
-        </p>
+        <p className="muted small">Videos and screenshots are sent to Google (Gemini) to be read.</p>
       </form>
 
       {heldVideo && !working && (
         <div className="panel stack stack--tight">
           <p>
             <strong>{Object.keys(uploaded).length > 1 ? 'Your videos are already uploaded.' : 'Your video is already uploaded.'}</strong>{' '}
-            You do not need to upload {Object.keys(uploaded).length > 1 ? 'them' : 'it'} again.
+            No need to upload {Object.keys(uploaded).length > 1 ? 'them' : 'it'} again.
           </p>
           <div className="row">
             <button type="button" className="btn btn--primary" onClick={() => void readEverything()} disabled={!canRead}>
@@ -612,7 +588,6 @@ export function ImportPage() {
               Discard upload
             </button>
           </div>
-          <p className="muted small">They stay on Google until you discard them (Google deletes uploads after 48 hours).</p>
         </div>
       )}
 
@@ -620,10 +595,7 @@ export function ImportPage() {
         <div role="alert">
           <p className="error">{error}</p>
           {errorCode === 'file_unreadable' && (
-            <p className="muted small">
-              This is a phone permission problem, not your connection. “Add video” opens your Files app; “Video from Photos” opens
-              the photo picker. If both fail, save the video to Downloads first.
-            </p>
+            <p className="muted small">Phone permission problem. Try the other video button, or save the video to Downloads first.</p>
           )}
           {errorDetail && <p className="muted small">Details: {errorDetail}</p>}
         </div>

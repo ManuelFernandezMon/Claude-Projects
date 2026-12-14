@@ -213,15 +213,9 @@ export function RecipeEditPage() {
       {isNew && prefill && (
         <p className="notice notice--warn" role="note">
           {prefill.aiGenerated ? (
-            <>
-              <strong>Written by the AI and not tested: review before saving.</strong> Check quantities, cooking times
-              and food-safety temperatures.
-            </>
+            <strong>Written by the AI and not tested: review before saving.</strong>
           ) : (
-            <>
-              <strong>Imported from a link: review before saving.</strong> The text was extracted automatically and can
-              contain mistakes. Check quantities and steps against the original video.
-            </>
+            <strong>Imported automatically: review before saving.</strong>
           )}
         </p>
       )}
