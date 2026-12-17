@@ -58,6 +58,8 @@ what you already own.
 | Griffin | MAD Parfumeur | Top: rhubarb, grapefruit, mandarin; Middle: patchouli, ambrette, ginger; Base: ambroxan, vetiver, musk | 2026-09 | 8.5 | Everyday, Office, Summer, Beach |
 | Essence of Casablanca (Extrait) | Swiss Arabian | Top: grapes, apple; Middle: orris, patchouli; Base: vanilla, musk, amber, balsamic notes | 2026-10 | 9.7 | Evening, Date night, Winter |
 | Vulcan Feu | French Avenue | Top: mango, lemon, ginger, rhubarb; Middle: pink pepper, jasmine, violet, praline; Base: tonka bean, cedarwood, ambergris, moss (sources disagree on the exact note list) | 2026-10 | 8.5 | Everyday, Summer, Beach |
+| Velura (clone of Casamorati Lira) | Philario | Cherry-forward gourmand per the original (exact notes to confirm) | 2026-12 | 9 |  |
+| Mare (clone of Acqua di Giò Absolu) | Unknown (to confirm) | Marine, woody (inspired by Acqua di Giò Absolu; exact notes to confirm) | 2026-12 | 8 |  |
 
 ## Notes / preferences (optional)
 - Scent families you gravitate toward: Gourmand and vanillas (core favorite); increasingly into fresh/aquatic scents too as of 2026-08 (e.g. loving Unique Blue)

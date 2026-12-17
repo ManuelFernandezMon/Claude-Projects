@@ -655,6 +655,22 @@
     "Summer",
     "Beach"
    ]
+  },
+  {
+   "name": "Velura (clone of Casamorati Lira)",
+   "brand": "Philario",
+   "notes": "Cherry-forward gourmand per the original (exact notes to confirm)",
+   "purchased": "2026-12",
+   "rating": 9,
+   "occasions": []
+  },
+  {
+   "name": "Mare (clone of Acqua di Giò Absolu)",
+   "brand": "Unknown (to confirm)",
+   "notes": "Marine, woody (inspired by Acqua di Giò Absolu; exact notes to confirm)",
+   "purchased": "2026-12",
+   "rating": 8,
+   "occasions": []
   }
  ],
  "preferences": [
