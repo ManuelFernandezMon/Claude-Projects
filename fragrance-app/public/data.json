@@ -659,18 +659,29 @@
   {
    "name": "Velura (clone of Casamorati Lira)",
    "brand": "Philario",
-   "notes": "Cherry-forward gourmand per the original (exact notes to confirm)",
+   "notes": "Top: bergamot, blood orange, lavender; Middle: rose, jasmine, cinnamon, licorice blossom; Base: vanilla, musks, caramel (notes of the original)",
    "purchased": "2026-12",
    "rating": 9,
-   "occasions": []
+   "occasions": [
+    "Evening",
+    "Date night",
+    "Special occasion",
+    "Winter"
+   ]
   },
   {
    "name": "Mare (clone of Acqua di Giò Absolu)",
-   "brand": "Unknown (to confirm)",
-   "notes": "Marine, woody (inspired by Acqua di Giò Absolu; exact notes to confirm)",
+   "brand": "Philario",
+   "notes": "Top: sea notes, bergamot, pear, apple, grapefruit, lemon; Middle: lavender, geranium, rosemary; Base: woody notes, tonka bean, amberwood, patchouli, labdanum (notes of the original)",
    "purchased": "2026-12",
    "rating": 8,
-   "occasions": []
+   "occasions": [
+    "Everyday",
+    "Office",
+    "Summer",
+    "Beach",
+    "Gym"
+   ]
   }
  ],
  "preferences": [
