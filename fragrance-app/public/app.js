@@ -506,8 +506,8 @@ function viewVideos(parts) {
 
 /* ---------- More: insights + backup ---------- */
 function collectionTable() {
-  let md = "| Perfume | Brand | Notes/Accords | Purchased | My Rating (1-10) | Occasion |\n|---|---|---|---|---|---|\n";
-  for (const p of state.db.collection) md += `| ${cell(p.name)} | ${cell(p.brand)} | ${cell(p.notes)} | ${cell(p.purchased)} | ${p.rating == null ? "" : fmt(p.rating)} | ${cell((p.occasions || []).join(", "))} |\n`;
+  let md = "| Perfume | Brand | Notes/Accords | Purchased | My Rating (1-10) | Occasion | Size (ml) | Price (USD) | Bought at | Longevity | Projection |\n|---|---|---|---|---|---|---|---|---|---|---|\n";
+  for (const p of state.db.collection) md += `| ${cell(p.name)} | ${cell(p.brand)} | ${cell(p.notes)} | ${cell(p.purchased)} | ${p.rating == null ? "" : fmt(p.rating)} | ${cell((p.occasions || []).join(", "))} | ${p.size ?? ""} | ${p.price ?? ""} | ${cell(p.store)} | ${cell(p.longevity)} | ${cell(p.projection)} |\n`;
   return md;
 }
 function wishlistTable() {

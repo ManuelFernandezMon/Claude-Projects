@@ -18,13 +18,19 @@ function tableRows(md) {
 }
 
 function parseCollection(md) {
-  return tableRows(md).map(([name, brand, notes, purchased, rating, occasion]) => ({
+  const num = (v) => (v === undefined || v === "" ? null : Number(v));
+  return tableRows(md).map(([name, brand, notes, purchased, rating, occasion, size, price, store, longevity, projection]) => ({
     name,
     brand,
     notes,
     purchased,
     rating: rating === "" ? null : Number(rating),
     occasions: occasion ? occasion.split(",").map((s) => s.trim()).filter(Boolean) : [],
+    size: num(size),
+    price: num(price),
+    store: store || "",
+    longevity: longevity || "",
+    projection: projection || "",
   }));
 }
 

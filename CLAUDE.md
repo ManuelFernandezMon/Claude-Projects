@@ -26,3 +26,12 @@ truth: update `fragrance-content/collection.md` and `wishlist.md` to match, run
 `node fragrance-app/build.mjs`, and commit both. Never push to `app-data` yourself; the app owns it.
 Fields that only exist in the app (price, size, wears) stay in `app-data.json`; the markdown tables keep their current columns.
 
+### Adding a perfume to the collection
+
+Whenever the user says they bought, got or want to add a perfume to their collection (including
+buying something from the wishlist), run the `add-perfume` skill (`.claude/skills/add-perfume/`):
+a short `AskUserQuestion` quiz for rating, occasions, longevity, projection, price, size and store,
+then write the row to `collection.md`. Do not ask those questions in plain prose instead.
+`collection.md` has extra optional columns (Size, Price, Bought at, Longevity, Projection) that
+`build.mjs` reads into `data.json`; keep all 11 columns in every row.
+
