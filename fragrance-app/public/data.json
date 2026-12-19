@@ -682,6 +682,14 @@
     "Beach",
     "Gym"
    ]
+  },
+  {
+   "name": "Van Py Rum",
+   "brand": "Lorenzo Pazzaglia",
+   "notes": "Top: bourbon/Madagascar/Tahitian vanilla, rum, tonka bean; Middle: vanilla, caramel, patchouli, white flowers; Base: black vanilla husk, rum, patchouli, agarwood (oud)",
+   "purchased": "2026-12",
+   "rating": null,
+   "occasions": []
   }
  ],
  "preferences": [
@@ -715,13 +723,6 @@
    "brand": "Superz.",
    "notes": "Marine notes, salt, ginger, yuzu, lemon, pineapple, passionfruit, eucalyptus, peppermint, cedarwood, musk, amber",
    "why": "You named this yourself as an example of the fresh/aquatic direction you're loving right now — trust your own signal over the notes alone",
-   "priority": "High"
-  },
-  {
-   "name": "Van Py Rum",
-   "brand": "Lorenzo Pazzaglia",
-   "notes": "Top: bourbon/Madagascar/Tahitian vanilla, rum, tonka bean; Middle: vanilla, caramel, patchouli, white flowers; Base: black vanilla husk, rum, patchouli, agarwood (oud)",
-   "why": "Vanilla, rum, caramel, and oud — about as close to a direct hit on your top preference (gourmand/vanilla) as this list gets",
    "priority": "High"
   },
   {
