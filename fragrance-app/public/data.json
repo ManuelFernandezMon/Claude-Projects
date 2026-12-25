@@ -958,13 +958,18 @@
    "brand": "Lorenzo Pazzaglia",
    "notes": "Top: bourbon/Madagascar/Tahitian vanilla, rum, tonka bean; Middle: vanilla, caramel, patchouli, white flowers; Base: black vanilla husk, rum, patchouli, agarwood (oud)",
    "purchased": "2026-12",
-   "rating": null,
-   "occasions": [],
-   "size": null,
+   "rating": 9.5,
+   "occasions": [
+    "Evening",
+    "Date night",
+    "Special occasion",
+    "Winter"
+   ],
+   "size": 50,
    "price": null,
    "store": "",
-   "longevity": "",
-   "projection": ""
+   "longevity": "6-8h",
+   "projection": "Strong"
   }
  ],
  "preferences": [

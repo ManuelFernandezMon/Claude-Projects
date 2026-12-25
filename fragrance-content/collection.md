@@ -60,7 +60,7 @@ what you already own.
 | Vulcan Feu | French Avenue | Top: mango, lemon, ginger, rhubarb; Middle: pink pepper, jasmine, violet, praline; Base: tonka bean, cedarwood, ambergris, moss (sources disagree on the exact note list) | 2026-10 | 8.5 | Everyday, Summer, Beach |  |  |  |  |  |
 | Velura (clone of Casamorati Lira) | Philario | Top: bergamot, blood orange, lavender; Middle: rose, jasmine, cinnamon, licorice blossom; Base: vanilla, musks, caramel (notes of the original) | 2026-12 | 9 | Evening, Date night, Special occasion, Winter |  |  |  |  |  |
 | Mare (clone of Acqua di Giò Absolu) | Philario | Top: sea notes, bergamot, pear, apple, grapefruit, lemon; Middle: lavender, geranium, rosemary; Base: woody notes, tonka bean, amberwood, patchouli, labdanum (notes of the original) | 2026-12 | 8 | Everyday, Office, Summer, Beach, Gym |  |  |  |  |  |
-| Van Py Rum | Lorenzo Pazzaglia | Top: bourbon/Madagascar/Tahitian vanilla, rum, tonka bean; Middle: vanilla, caramel, patchouli, white flowers; Base: black vanilla husk, rum, patchouli, agarwood (oud) | 2026-12 |  |  |  |  |  |  |  |
+| Van Py Rum | Lorenzo Pazzaglia | Top: bourbon/Madagascar/Tahitian vanilla, rum, tonka bean; Middle: vanilla, caramel, patchouli, white flowers; Base: black vanilla husk, rum, patchouli, agarwood (oud) | 2026-12 | 9.5 | Evening, Date night, Special occasion, Winter | 50 |  |  | 6-8h | Strong |
 
 ## Notes / preferences (optional)
 - Scent families you gravitate toward: Gourmand and vanillas (core favorite); increasingly into fresh/aquatic scents too as of 2026-08 (e.g. loving Unique Blue)
