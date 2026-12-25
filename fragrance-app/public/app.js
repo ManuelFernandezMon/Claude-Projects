@@ -193,8 +193,8 @@ function perfumeForm(p, { title, onSave, onDelete, extra }) {
   const fillLabel = h("span", { class: "rating-value is-set" });
   const syncFill = () => { fillLabel.textContent = `${fill.value}% left`; };
   fill.addEventListener("input", syncFill); syncFill();
-  const longevity = h("select", {}, ["", "under 4h", "4-6h", "6-8h", "8h+"].map((x) => h("option", { value: x, selected: (p.longevity || "") === x }, x || "Not set")));
-  const projection = h("select", {}, ["", "Weak", "Moderate", "Strong", "Beast"].map((x) => h("option", { value: x, selected: (p.projection || "") === x }, x || "Not set")));
+  const longevity = h("select", {}, ["", "under 4h", "4-6h", "6-8h", "8h+", ...(p.longevity && !["under 4h", "4-6h", "6-8h", "8h+"].includes(p.longevity) ? [p.longevity] : [])].map((x) => h("option", { value: x, selected: (p.longevity || "") === x }, x || "Not set")));
+  const projection = h("select", {}, ["", "Weak", "Moderate", "Strong", "Beast", ...(p.projection && !["Weak", "Moderate", "Strong", "Beast"].includes(p.projection) ? [p.projection] : [])].map((x) => h("option", { value: x, selected: (p.projection || "") === x }, x || "Not set")));
   openModal(title, [
     field("Name", name), field("Brand", brand), field("Notes / accords", notes),
     field("Purchased", purchased),

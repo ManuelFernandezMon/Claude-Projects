@@ -1,5 +1,5 @@
 // Network-first so updates show up right away; falls back to the cache when offline.
-const CACHE = "perfumes-v5";
+const CACHE = "perfumes-v6";
 const SHELL = ["./", "index.html", "styles.css", "icons.js", "recommend.js", "ai.js", "sync.js", "app.js", "fonts/Geist-Variable.woff2", "data.json", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png"];
 
 self.addEventListener("install", (e) => {

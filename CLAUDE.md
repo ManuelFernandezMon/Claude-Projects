@@ -30,7 +30,7 @@ Fields that only exist in the app (price, size, wears) stay in `app-data.json`; 
 
 Whenever the user says they bought, got or want to add a perfume to their collection (including
 buying something from the wishlist), run the `add-perfume` skill (`.claude/skills/add-perfume/`):
-a short `AskUserQuestion` quiz for rating, occasions, longevity, projection, price, size and store,
+the quiz page `fragrance-app/public/quiz.html` (exact values; the user pastes back the table row; `AskUserQuestion` only as a quick fallback) for rating, occasions, longevity, projection, price, size and store,
 then write the row to `collection.md`. Do not ask those questions in plain prose instead.
 `collection.md` has extra optional columns (Size, Price, Bought at, Longevity, Projection) that
 `build.mjs` reads into `data.json`; keep all 11 columns in every row.
