@@ -970,6 +970,24 @@
    "store": "",
    "longevity": "6-8h",
    "projection": "Strong"
+  },
+  {
+   "name": "Sunset Hour Dark Peach",
+   "brand": "Goldfield & Banks",
+   "notes": "Top: Jamaican rum, pink berries, Italian mandarin; Middle: organic ginger, benzoin, ylang-ylang; Base: vanilla, woody ambers, tonka bean",
+   "purchased": "2026-12",
+   "rating": 9.5,
+   "occasions": [
+    "Evening",
+    "Date night",
+    "Special occasion",
+    "Winter"
+   ],
+   "size": 100,
+   "price": null,
+   "store": "",
+   "longevity": "",
+   "projection": "Moderate"
   }
  ],
  "preferences": [
