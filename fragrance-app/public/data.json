@@ -988,6 +988,25 @@
    "store": "",
    "longevity": "",
    "projection": "Moderate"
+  },
+  {
+   "name": "Art of Universe",
+   "brand": "Lattafa",
+   "notes": "Top: mandarin, bergamot, ginger, mint; Middle: pear, orange blossom; Base: musk, amber, cedar",
+   "purchased": "2026-12",
+   "rating": 8.5,
+   "occasions": [
+    "Everyday",
+    "Office",
+    "Gym",
+    "Beach",
+    "Summer"
+   ],
+   "size": 100,
+   "price": 0,
+   "store": "Gift",
+   "longevity": "5h",
+   "projection": "Moderate (5/10)"
   }
  ],
  "preferences": [

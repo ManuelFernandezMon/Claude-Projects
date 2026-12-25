@@ -62,6 +62,7 @@ what you already own.
 | Mare (clone of Acqua di Giò Absolu) | Philario | Top: sea notes, bergamot, pear, apple, grapefruit, lemon; Middle: lavender, geranium, rosemary; Base: woody notes, tonka bean, amberwood, patchouli, labdanum (notes of the original) | 2026-12 | 8 | Everyday, Office, Summer, Beach, Gym |  |  |  |  |  |
 | Van Py Rum | Lorenzo Pazzaglia | Top: bourbon/Madagascar/Tahitian vanilla, rum, tonka bean; Middle: vanilla, caramel, patchouli, white flowers; Base: black vanilla husk, rum, patchouli, agarwood (oud) | 2026-12 | 9.5 | Evening, Date night, Special occasion, Winter | 50 |  |  | 6-8h | Strong |
 | Sunset Hour Dark Peach | Goldfield & Banks | Top: Jamaican rum, pink berries, Italian mandarin; Middle: organic ginger, benzoin, ylang-ylang; Base: vanilla, woody ambers, tonka bean | 2026-12 | 9.5 | Evening, Date night, Special occasion, Winter | 100 |  |  |  | Moderate |
+| Art of Universe | Lattafa | Top: mandarin, bergamot, ginger, mint; Middle: pear, orange blossom; Base: musk, amber, cedar | 2026-12 | 8.5 | Everyday, Office, Gym, Beach, Summer | 100 | 0 | Gift | 5h | Moderate (5/10) |
 
 ## Notes / preferences (optional)
 - Scent families you gravitate toward: Gourmand and vanillas (core favorite); increasingly into fresh/aquatic scents too as of 2026-08 (e.g. loving Unique Blue)
